@@ -1,0 +1,45 @@
+[project]
+name = "FastAPITemplate"
+version = "1.0.0"
+description = "Kullanıcı ekleme-çıkarma servisi"
+requires-python = ">=3.12"
+
+dependencies = [
+    "fastapi[standard]",      # FastAPI ve standart sunucu araçları
+    "sqlmodel",               # SQLAlchemy ve Pydantic birleşimi ORM
+    "oracledb",               # OracleDB için modern sürücü (asenkron destekli)
+    "pydantic-settings",      # .env ve yapılandırma yönetimi için
+    "alembic",                # Veritabanı migrasyonları için
+    "greenlet",               # SQLAlchemy asenkron desteği için gerekli
+    "passlib[bcrypt]",        # Parola hash'leme
+    "python-jose[cryptography]",
+    "PyJWT",
+    "ldap3",
+    "aiosqlite>=0.22.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "httpx",
+    "pylint",
+    "mypy",
+]
+
+[tool.pytest.ini_options]
+# Ölçeklenebilir projelerde testlerin root klasörü bulabilmesi için kritik ayar
+pythonpath = ["."] 
+testpaths = ["tests"]
+
+[tool.mypy]
+ignore_missing_imports = true
+follow_imports = "skip"
+[[tool.mypy.packages]]
+"pydantic_settings" = "no"
+
+[tool.uvicorn]
+# Üretim ortamı için uvicorn yapılandırması
+host = "0.0.0.0"
+port = 8000
+reload = true

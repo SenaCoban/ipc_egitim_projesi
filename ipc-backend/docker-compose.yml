@@ -1,0 +1,26 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: fastapi-uv-app
+    container_name: fastapi_prod
+    ports:
+      - "8000:8000"
+    restart: always
+    # Environment değişkenlerini dosyadan okuma (Varsa .env dosyasını kullanır)
+    env_file:
+      - .env
+    # Loglama ayarları (Logların disk şişirmemesi için)
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      # Curl yerine Python'ın dahili urllib kütüphanesini kullanıyoruz (Optimizasyon)
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health').read()"]
+      interval: 60s      # Her 60 saniyede bir kontrol et
+      timeout: 10s       # Yanıt 15 saniyede gelmezse başarısız say
+      retries: 3         # 3 kere üst üste başarısız olursa konteyneri "unhealthy" işaretle
+      start_period: 15s   # Konteyner başladıktan sonra ilk 15 saniye hataları görmezden gel (ısınma süresi)

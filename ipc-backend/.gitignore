@@ -1,0 +1,24 @@
+# Dependencies
+.venv/
+uv.lock
+
+# Environment Variables
+.env
+
+# IDE
+.vscode/
+.kiro/
+.idea/
+
+# AI Agnet entrypoint
+AGENTS.md
+.github/
+
+# Python
+__pycache__
+*.pyc
+
+.mypy_cache
+
+# Local Database
+*.db

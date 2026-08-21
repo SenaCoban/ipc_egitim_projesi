@@ -1,0 +1,13 @@
+fastapi[standard]
+uvicorn[standard]
+sqlmodel
+SQLAlchemy
+pydantic-settings
+oracledb
+alembic
+greenlet
+passlib[bcrypt]
+python-jose[cryptography]
+PyJWT
+ldap3
+aiosqlite>=0.22.1

@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * ============================================================
+ *  Karel IPC Eğitim Portalı — Tema Değişkenleri
+ *  shadcn/ui uyumlu semantic token sistemi.
+ *  HSL değerleri parantez olmadan tanımlanır,
+ *  Tailwind config'de hsl(var(--token)) olarak kullanılır.
+ * ============================================================
+ */
+
+@layer base {
+  :root {
+    /* --- Genel Yüzey Renkleri --- */
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+
+    /* --- Kart ve Popover --- */
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* --- Karel Kurumsal: Ana Renk (Koyu mavi) --- */
+    --primary: 217 71% 45%;
+    --primary-foreground: 210 40% 98%;
+
+    /* --- İkincil --- */
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    /* --- Sessiz / Muted --- */
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    /* --- Vurgu / Accent --- */
+    --accent: 210 40% 96%;
+    --accent-foreground: 222 47% 11%;
+
+    /* --- Yıkıcı (Hata, Tehlike) --- */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* --- Başarı --- */
+    --success: 142 76% 36%;
+    --success-foreground: 210 40% 98%;
+
+    /* --- Uyarı --- */
+    --warning: 38 92% 50%;
+    --warning-foreground: 222 47% 11%;
+
+    /* --- Kenarlıklar ve Girdiler --- */
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 217 71% 45%;
+
+    /* --- Sidebar Özel Renkleri --- */
+    --sidebar: 222 47% 11%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-accent: 217 71% 25%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217 33% 17%;
+
+    /* --- Genel --- */
+    --radius: 0.5rem;
+  }
+
+  /* Genel stil sıfırlamaları */
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
